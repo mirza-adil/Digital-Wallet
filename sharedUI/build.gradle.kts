@@ -8,7 +8,18 @@ plugins {
 }
 
 kotlin {
-    
+
+    listOf(
+        iosArm64(),
+        iosSimulatorArm64()
+    ).forEach { iosTarget ->
+        iosTarget.binaries.framework {
+            baseName = "SharedUI"
+            isStatic = true
+            binaryOption("bundleId", "com.mirza.digitalwallet.sharedUI")
+        }
+    }
+
     androidLibrary {
        namespace = "com.mirza.digitalwallet.sharedUI"
        compileSdk = libs.versions.android.compileSdk.get().toInt()
