@@ -20,6 +20,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -75,7 +76,14 @@ private fun FinanceTile(item: FinanceItem, onClick: () -> Unit) {
         modifier = Modifier
             .width(108.dp)
             .height(124.dp)
-            .clip(RoundedCornerShape(20.dp))
+            .shadow(
+                elevation = 8.dp,
+                shape = RoundedCornerShape(10.dp),
+                clip = false,
+                ambientColor = item.accent.iconColor(),
+                spotColor = item.accent.iconColor(),
+            )
+            .clip(RoundedCornerShape(10.dp))
             .background(TileSurface)
             .clickable(onClick = onClick)
             .padding(16.dp),
@@ -83,7 +91,7 @@ private fun FinanceTile(item: FinanceItem, onClick: () -> Unit) {
         Box(
             modifier = Modifier
                 .size(44.dp)
-                .clip(RoundedCornerShape(14.dp))
+                .clip(RoundedCornerShape(10.dp))
                 .background(item.accent.badgeColor()),
             contentAlignment = Alignment.Center,
         ) {

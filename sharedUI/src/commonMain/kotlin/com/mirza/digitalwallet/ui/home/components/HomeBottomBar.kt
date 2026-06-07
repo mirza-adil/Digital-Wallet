@@ -42,7 +42,7 @@ fun HomeBottomBar(
     onSelect: (HomeTab) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val topCorners = RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp)
+    val topCorners = RoundedCornerShape(topStart = 14.dp, topEnd = 14.dp)
     Row(
         modifier = modifier
             .fillMaxWidth()

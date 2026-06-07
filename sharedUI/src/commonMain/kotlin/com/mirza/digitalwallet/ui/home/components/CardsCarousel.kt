@@ -22,6 +22,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawWithCache
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
@@ -76,7 +77,14 @@ private fun WalletCardItem(card: WalletCard) {
         modifier = Modifier
             .width(180.dp)
             .height(160.dp)
-            .clip(RoundedCornerShape(22.dp))
+            .shadow(
+                elevation = 16.dp,
+                shape = RoundedCornerShape(12.dp),
+                clip = false,
+                ambientColor = card.style.gradient().last(),
+                spotColor = card.style.gradient().last(),
+            )
+            .clip(RoundedCornerShape(12.dp))
             .background(Brush.linearGradient(card.style.gradient()))
             .drawWithCache {
                 val sheen = Brush.linearGradient(

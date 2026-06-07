@@ -91,6 +91,38 @@ fun PlusIcon(color: Color, modifier: Modifier = Modifier, size: Dp = 16.dp) {
 }
 
 @Composable
+fun ArrowUpRightIcon(color: Color, modifier: Modifier = Modifier, size: Dp = 18.dp) {
+    Canvas(modifier = modifier.size(size)) {
+        val w = this.size.width
+        val h = this.size.height
+        val sw = this.size.minDimension * 0.12f
+        drawLine(color, Offset(w * 0.32f, h * 0.68f), Offset(w * 0.66f, h * 0.34f), strokeWidth = sw, cap = StrokeCap.Round)
+        val head = Path().apply {
+            moveTo(w * 0.40f, h * 0.34f)
+            lineTo(w * 0.66f, h * 0.34f)
+            lineTo(w * 0.66f, h * 0.60f)
+        }
+        drawPath(head, color, style = stroke(sw))
+    }
+}
+
+@Composable
+fun ArrowDownLeftIcon(color: Color, modifier: Modifier = Modifier, size: Dp = 18.dp) {
+    Canvas(modifier = modifier.size(size)) {
+        val w = this.size.width
+        val h = this.size.height
+        val sw = this.size.minDimension * 0.12f
+        drawLine(color, Offset(w * 0.66f, h * 0.32f), Offset(w * 0.32f, h * 0.66f), strokeWidth = sw, cap = StrokeCap.Round)
+        val head = Path().apply {
+            moveTo(w * 0.32f, h * 0.40f)
+            lineTo(w * 0.32f, h * 0.66f)
+            lineTo(w * 0.58f, h * 0.66f)
+        }
+        drawPath(head, color, style = stroke(sw))
+    }
+}
+
+@Composable
 fun ChevronRightIcon(color: Color, modifier: Modifier = Modifier, size: Dp = 14.dp) {
     Canvas(modifier = modifier.size(size)) {
         val w = this.size.width

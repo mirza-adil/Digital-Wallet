@@ -3,6 +3,7 @@ package com.mirza.digitalwallet.ui.home.components
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -49,12 +50,20 @@ fun HomeTopBar(
             )
         }
         Spacer(Modifier.width(12.dp))
-        Text(
-            text = "Hello, $name",
-            style = MaterialTheme.typography.titleLarge,
-            fontFamily = inter,
-            color = MaterialTheme.colorScheme.onBackground,
-        )
+        Column {
+            Text(
+                text = "Welcome back",
+                style = MaterialTheme.typography.bodyMedium,
+                fontFamily = inter,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            Text(
+                text = name,
+                style = MaterialTheme.typography.titleLarge,
+                fontFamily = inter,
+                color = MaterialTheme.colorScheme.onBackground,
+            )
+        }
         Spacer(Modifier.weight(1f))
         Box(
             modifier = Modifier

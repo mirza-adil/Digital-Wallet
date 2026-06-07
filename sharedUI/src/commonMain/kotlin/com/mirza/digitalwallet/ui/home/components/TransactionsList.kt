@@ -58,7 +58,7 @@ private fun TransactionRow(tx: Transaction) {
         Box(
             modifier = Modifier
                 .size(48.dp)
-                .clip(RoundedCornerShape(16.dp))
+                .clip(RoundedCornerShape(10.dp))
                 .background(InkBlack),
             contentAlignment = Alignment.Center,
         ) {

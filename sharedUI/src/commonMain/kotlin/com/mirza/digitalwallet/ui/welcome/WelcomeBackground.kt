@@ -10,16 +10,19 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
-import com.mirza.digitalwallet.ui.theme.LavenderMid
-import com.mirza.digitalwallet.ui.theme.LavenderTop
-import com.mirza.digitalwallet.ui.theme.SurfaceWhite
+import com.mirza.digitalwallet.ui.theme.TkxelBlue
 import kotlin.math.cos
 import kotlin.math.sin
 
 /**
- * Soft purple gradient backdrop with a few translucent hexagons in the upper area,
- * mirroring the onboarding design. Shapes are vector-drawn so they stay crisp on any density.
+ * Light, airy gradient backdrop tinted with the TKXEL brand blue, fading to white,
+ * with a soft top-right glow and a few translucent hexagons. Shapes are vector-drawn
+ * so they stay crisp on any density.
  */
+private val SkyTint = Color(0xFFEAF0FF)
+private val MistTint = Color(0xFFF5F8FF)
+private val PaperWhite = Color(0xFFFFFFFF)
+
 @Composable
 fun WelcomeBackground(
     modifier: Modifier = Modifier,
@@ -30,9 +33,9 @@ fun WelcomeBackground(
             .fillMaxSize()
             .background(
                 Brush.verticalGradient(
-                    0f to LavenderTop,
-                    0.45f to LavenderMid,
-                    1f to SurfaceWhite,
+                    0f to SkyTint,
+                    0.45f to MistTint,
+                    1f to PaperWhite,
                 )
             )
     ) {
@@ -40,20 +43,29 @@ fun WelcomeBackground(
             val w = size.width
             val h = size.height
 
+            // Soft brand-blue glow, top-right.
+            drawRect(
+                brush = Brush.radialGradient(
+                    colors = listOf(TkxelBlue.copy(alpha = 0.10f), Color.Transparent),
+                    center = Offset(w * 0.85f, h * 0.12f),
+                    radius = w * 0.9f,
+                )
+            )
+
             // Large hexagon, top-right.
             drawPath(
                 path = hexagonPath(Offset(w * 0.78f, h * 0.22f), w * 0.30f),
-                color = Color.White.copy(alpha = 0.28f),
+                color = TkxelBlue.copy(alpha = 0.10f),
             )
             // Medium hexagon, overlapping below it.
             drawPath(
                 path = hexagonPath(Offset(w * 0.92f, h * 0.40f), w * 0.22f),
-                color = Color.White.copy(alpha = 0.20f),
+                color = TkxelBlue.copy(alpha = 0.08f),
             )
             // Small accent hexagon, upper area.
             drawPath(
                 path = hexagonPath(Offset(w * 0.55f, h * 0.12f), w * 0.16f),
-                color = Color.White.copy(alpha = 0.16f),
+                color = TkxelBlue.copy(alpha = 0.06f),
             )
         }
         content()

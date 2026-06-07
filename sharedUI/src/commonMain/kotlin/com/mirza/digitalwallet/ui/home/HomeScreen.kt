@@ -69,13 +69,13 @@ fun HomeScreen(
                 modifier = Modifier.padding(horizontal = 24.dp),
             )
 
-            Spacer(Modifier.height(24.dp))
+            Spacer(Modifier.height(20.dp))
             BalanceSection(
                 totalBalance = state.totalBalance,
                 modifier = Modifier.padding(horizontal = 24.dp),
             )
 
-            Spacer(Modifier.height(24.dp))
+            Spacer(Modifier.height(28.dp))
             CardsCarousel(cards = state.cards, onAddCard = {})
 
             Spacer(Modifier.height(28.dp))
